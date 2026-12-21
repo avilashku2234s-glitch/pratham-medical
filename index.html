@@ -2,29 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="./pmc-logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PMC - Pratham Medical Clinic | Pharmacy Billing &amp; WhatsApp PDF</title>
-    <!--pmc-static-fallback:start-->
-    <script>
-      // Redirects automatically when opened with a static server (VS Code Live Server / GitHub Pages root)
-      // because browsers cannot execute raw /src/main.tsx without Vite.
-      // Vite automatically removes this block during `npm run dev` and `npm run build`.
-      window.location.replace('./docs/index.html')
-    </script>
-    <noscript>
-      <meta http-equiv="refresh" content="0; url=./docs/index.html" />
-    </noscript>
-    <!--pmc-static-fallback:end-->
+    <title>PMC - Pratham Medical Clinic</title>
+    <link rel="icon" type="image/jpeg" href="./pmc-logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[#F4F7FA] text-slate-900 antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <header id="app-header" class="header no-print"></header>
+    <main id="app-main" class="main-wrap"></main>
+
+    <!-- Modals & Toast -->
+    <div id="payment-modal-root"></div>
+    <div id="bill-modal-root"></div>
+    <div id="medicine-modal-root"></div>
+    <div id="toast-root" class="toast-root no-print"></div>
+
+    <!-- Pinned CDN Libraries (no build step required) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script src="./app.js"></script>
   </body>
 </html>
