@@ -1,7 +1,20 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
+
+function stripStaticFallback(): Plugin {
+  return {
+    name: 'pmc-strip-static-fallback',
+    transformIndexHtml(html) {
+      return html.replace(
+        /<!--pmc-static-fallback:start-->[\s\S]*?<!--pmc-static-fallback:end-->\s*/g,
+        '',
+      )
+    },
+  }
+}
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  base: './',
+  plugins: [react(), tailwindcss(), stripStaticFallback()],
 })
