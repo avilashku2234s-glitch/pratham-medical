@@ -2,9 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/pmc-logo.jpg" />
+    <link rel="icon" type="image/jpeg" href="./pmc-logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PMC - Pratham Medical Clinic | Pharmacy Billing &amp; WhatsApp PDF</title>
+    <!--pmc-static-fallback:start-->
+    <script>
+      // Redirects automatically when opened with a static server (VS Code Live Server / GitHub Pages root)
+      // because browsers cannot execute raw /src/main.tsx without Vite.
+      // Vite automatically removes this block during `npm run dev` and `npm run build`.
+      window.location.replace('./docs/index.html')
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=./docs/index.html" />
+    </noscript>
+    <!--pmc-static-fallback:end-->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
